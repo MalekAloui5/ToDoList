@@ -1,0 +1,156 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:linear-gradient(to right, #5f7c8a, #2f3e46);
+/* linear-gradient(135deg, #141e30, #243b55);*/
+}
+
+/* Container */
+.container {
+  width: 95%;
+  max-width: 420px;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  color: white;
+}
+
+/* Title */
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+/* Input */
+.input-section {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+}
+
+button {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #00c9ff;
+  color: white;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ripple effect */
+button::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  background: rgba(255,255,255,0.4);
+  border-radius: 50%;
+  transform: scale(0);
+  transition: 0.5s;
+}
+
+button:active::after {
+  width: 200px;
+  height: 200px;
+  transform: scale(1);
+}
+
+/* Filters */
+.filters {
+  display: flex;
+  margin-bottom: 10px;
+}
+
+.filters button {
+  flex: 1;
+  margin: 3px;
+  padding: 8px;
+  background: rgba(255,255,255,0.2);
+}
+
+.filters button.active {
+  background: #00c9ff;
+}
+
+/* Empty state */
+#emptyState {
+  text-align: center;
+  margin: 10px 0;
+  opacity: 0.7;
+}
+
+/* Tasks */
+li {
+  list-style: none;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: slideIn 0.4s ease;
+}
+
+/* Animations */
+@keyframes slideIn {
+  from {opacity: 0; transform: translateY(15px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.fade-out {
+  animation: fadeOut 0.3s forwards;
+}
+
+@keyframes fadeOut {
+  to {opacity: 0; transform: translateX(50px);}
+}
+
+/* Completed */
+.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* Actions */
+.actions button {
+  background: transparent;
+  margin-left: 5px;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  h1 {
+    font-size: 18px;
+  }
+
+  input {
+    padding: 10px;
+  }
+
+  button {
+    padding: 10px;
+  }
+}
